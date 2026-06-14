@@ -21,6 +21,7 @@ def main():
     parser.add_argument("--title", default="Test Lesson")
     parser.add_argument("--stream-uid", default="")
     parser.add_argument("--customer-code", default="")
+    parser.add_argument("--video-url", default="", help="direct playable URL to embed on the page")
     args = parser.parse_args()
 
     if not settings.openai_api_key or not settings.anthropic_api_key:
@@ -38,6 +39,7 @@ def main():
             "title": args.title,
             "stream_uid": args.stream_uid,
             "customer_code": args.customer_code,
+            "video_url": args.video_url,
         },
         config={"run_name": f"lesson:{args.slug}"},
     )

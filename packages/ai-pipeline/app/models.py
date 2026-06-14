@@ -41,6 +41,7 @@ class Section(BaseModel):
 class VideoMeta(BaseModel):
     stream_uid: str = ""
     customer_code: str = ""
+    url: str = ""  # direct playable file URL (R2/S3) when not using Cloudflare Stream
 
     @property
     def embed_url(self) -> str:
@@ -79,3 +80,16 @@ class ExtractedSnippet(BaseModel):
 
 class QuizResult(BaseModel):
     questions: List[QuizQuestion]
+
+
+class SynthesizedSnippet(BaseModel):
+    language: str = Field("css", description="e.g. css, html, javascript, bash")
+    code: str = Field(..., description="short, focused snippet illustrating the concept")
+    caption: str = Field("", description="one short line: what this snippet shows")
+
+
+class SynthesizedCode(BaseModel):
+    snippets: List[SynthesizedSnippet] = Field(
+        default_factory=list,
+        description="0-3 snippets; empty if the section is purely conceptual",
+    )

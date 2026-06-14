@@ -13,6 +13,7 @@ class PipelineState(TypedDict, total=False):
     title: str
     stream_uid: str
     customer_code: str
+    video_url: str  # direct playable URL (R2/S3) when not using Cloudflare Stream
 
     # --- prepared media ---
     work_dir: str

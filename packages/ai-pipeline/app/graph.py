@@ -15,6 +15,7 @@ from .nodes.explain import explain
 from .nodes.extract_code import extract_code
 from .nodes.prepare import prepare
 from .nodes.quiz import quiz
+from .nodes.synthesize_code import synthesize_code
 from .nodes.transcribe import transcribe
 from .state import PipelineState
 
@@ -27,6 +28,7 @@ def build_graph():
     g.add_node("chunk", chunk)
     g.add_node("extract_code", extract_code)
     g.add_node("explain", explain)
+    g.add_node("synthesize_code", synthesize_code)
     g.add_node("quiz", quiz)
     g.add_node("assemble", assemble)
 
@@ -35,7 +37,8 @@ def build_graph():
     g.add_edge("transcribe", "chunk")
     g.add_edge("chunk", "extract_code")
     g.add_edge("extract_code", "explain")
-    g.add_edge("explain", "quiz")
+    g.add_edge("explain", "synthesize_code")
+    g.add_edge("synthesize_code", "quiz")
     g.add_edge("quiz", "assemble")
     g.add_edge("assemble", END)
 

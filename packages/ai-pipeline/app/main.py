@@ -68,6 +68,8 @@ def process(req: ProcessRequest):
         "title": req.title,
         "stream_uid": req.stream_uid,
         "customer_code": req.customer_code,
+        # When given a remote URL, that same URL is the playable embed source.
+        "video_url": req.video_url or "",
     }
 
     final_state = graph.invoke(

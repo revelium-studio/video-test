@@ -4,15 +4,21 @@ Python + FastAPI + LangGraph. Takes a video, returns the final lesson JSON.
 
 ## The graph
 ```
-prepare -> transcribe -> chunk -> extract_code -> explain -> quiz -> assemble
+prepare -> transcribe -> chunk -> extract_code -> explain -> synthesize_code -> quiz -> assemble
 ```
 1. **prepare** — ffmpeg extracts audio + samples frames
-2. **transcribe** — Whisper → timestamped transcript
+2. **transcribe** — Whisper (OpenAI API or local faster-whisper) → timestamped transcript
 3. **chunk** — Claude → split transcript into sections
-4. **extract_code** — GPT-4o vision → read code off the frames
+4. **extract_code** — vision (GPT-4o or Claude) → read literal code off the frames
 5. **explain** — Claude → write each section's explanation
-6. **quiz** — Claude → MCQ quiz per section
-7. **assemble** — combine into the final `Lesson` JSON
+6. **synthesize_code** — Claude → reconstruct illustrative code (e.g. the CSS a
+   no-code/Webflow tutorial applies) so the guide has helpful snippets even when
+   little literal code is on screen. Enriches (doesn't replace) extracted code.
+7. **quiz** — Claude → MCQ quiz per section
+8. **assemble** — combine into the final `Lesson` JSON
+
+Provider knobs in `.env`: `TRANSCRIBE_BACKEND` (`openai`|`local`),
+`VISION_PROVIDER` (`openai`|`anthropic`), `LOCAL_WHISPER_MODEL`.
 
 Each node lives in `app/nodes/`. The data shapes are in `app/models.py`.
 

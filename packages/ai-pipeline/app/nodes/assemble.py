@@ -18,6 +18,7 @@ def assemble(state: PipelineState) -> PipelineState:
         video=VideoMeta(
             stream_uid=state.get("stream_uid", ""),
             customer_code=state.get("customer_code", ""),
+            url=state.get("video_url", ""),
         ),
         transcript=state.get("transcript", []),
         sections=state.get("sections", []),

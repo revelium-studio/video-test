@@ -12,18 +12,26 @@ export function LessonView({ lesson }: { lesson: Lesson }) {
   const [tab, setTab] = React.useState("video");
   const [currentTime, setCurrentTime] = React.useState(0);
   const streamRef = React.useRef<StreamPlayerApi>();
+  const videoRef = React.useRef<HTMLVideoElement>(null);
 
   // Clicking a transcript line / code timestamp jumps the player and shows it.
   const seek = React.useCallback((seconds: number) => {
-    const player = streamRef.current;
-    if (player) {
-      player.currentTime = seconds;
-      player.play?.();
+    const stream = streamRef.current;
+    if (stream) {
+      stream.currentTime = seconds;
+      stream.play?.();
+    }
+    const el = videoRef.current;
+    if (el) {
+      el.currentTime = seconds;
+      void el.play?.();
     }
     setTab("video");
   }, []);
 
-  const hasVideo = Boolean(lesson.video?.stream_uid);
+  const hasStream = Boolean(lesson.video?.stream_uid);
+  const fileUrl = lesson.video?.url;
+  const hasVideo = hasStream || Boolean(fileUrl);
 
   return (
     <Tabs value={tab} onValueChange={setTab} className="w-full">
@@ -37,12 +45,22 @@ export function LessonView({ lesson }: { lesson: Lesson }) {
           Transcript/Guide tabs works even before you switch back to Video. */}
       <TabsContent value="video" forceMount className="data-[state=inactive]:hidden">
         <div className="aspect-video w-full overflow-hidden rounded-xl border bg-black">
-          {hasVideo ? (
+          {hasStream ? (
             <Stream
               controls
               src={lesson.video.stream_uid}
               streamRef={streamRef}
               onTimeUpdate={() => setCurrentTime(streamRef.current?.currentTime ?? 0)}
+              className="h-full w-full"
+            />
+          ) : fileUrl ? (
+            <video
+              ref={videoRef}
+              controls
+              playsInline
+              preload="metadata"
+              src={fileUrl}
+              onTimeUpdate={() => setCurrentTime(videoRef.current?.currentTime ?? 0)}
               className="h-full w-full"
             />
           ) : (

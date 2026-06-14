@@ -37,6 +37,8 @@ export interface VideoMeta {
   stream_uid: string;
   customer_code: string;
   embed_url?: string;
+  /** Direct video file URL (e.g. R2/S3 .mp4/.mov) when not using Cloudflare Stream. */
+  url?: string;
 }
 
 export interface Lesson {
