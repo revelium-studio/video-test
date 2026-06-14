@@ -1,0 +1,47 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Python
+packages/ai-pipeline/.venv/
+__pycache__/
+*.pyc
+.python-version
+
+# Env (never commit real secrets)
+.env
+.env.local
+.env.*.local
+
+# Next.js
+apps/web/.next/
+apps/web/out/
+apps/web/next-env.d.ts
+
+# Cloudflare
+worker/.wrangler/
+
+# Trigger.dev
+trigger/.trigger/
+
+# Build output
+dist/
+build/
+
+# Logs
+*.log
+npm-debug.log*
+
+# OS / editor
+.DS_Store
+.vscode/
+.idea/
+
+# Playwright / local screenshots
+.playwright-mcp/
+*.png
+
+# Local test media (videos/frames are large)
+*.mp4
+*.mov
+packages/ai-pipeline/tmp/

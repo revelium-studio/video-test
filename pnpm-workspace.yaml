@@ -1,0 +1,6 @@
+packages:
+  - "apps/*"
+  - "worker"
+  - "trigger"
+# Note: packages/ai-pipeline is a Python project and is intentionally
+# NOT a pnpm workspace. It uses its own virtualenv (see that folder's README).

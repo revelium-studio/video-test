@@ -1,0 +1,67 @@
+{
+  "slug": "intro",
+  "title": "Building a Cloudflare Worker",
+  "video": { "stream_uid": "", "customer_code": "", "embed_url": "" },
+  "transcript": [
+    { "start": 0.0, "end": 6.5, "text": "In this lesson we'll build a small Cloudflare Worker that responds to HTTP requests." },
+    { "start": 6.5, "end": 14.0, "text": "First, let's look at the basic fetch handler that every Worker exports." },
+    { "start": 14.0, "end": 23.0, "text": "Then we'll add a simple route so the Worker returns JSON from a /health endpoint." },
+    { "start": 23.0, "end": 32.0, "text": "Finally we'll deploy it with Wrangler and test the live URL." }
+  ],
+  "sections": [
+    {
+      "id": "section-1",
+      "title": "The fetch handler",
+      "start": 0.0,
+      "end": 14.0,
+      "transcript_text": "In this lesson we'll build a small Cloudflare Worker that responds to HTTP requests. First, let's look at the basic fetch handler that every Worker exports.",
+      "explanation_markdown": "Every Cloudflare Worker exports a default object with a **`fetch`** handler. This function runs on Cloudflare's edge for each incoming request and must return a `Response`.\n\nKey points:\n- The handler receives the `request` and an `env` object (your bindings and secrets).\n- It runs close to the user, with very low cold-start time.",
+      "code_snippets": [
+        {
+          "language": "typescript",
+          "code": "export default {\n  async fetch(request: Request): Promise<Response> {\n    return new Response(\"Hello from the edge!\");\n  },\n};",
+          "timestamp": 8.0,
+          "caption": "The minimal Worker"
+        }
+      ],
+      "quiz": [
+        {
+          "question": "What must a Worker's fetch handler return?",
+          "options": ["A string", "A Response object", "Nothing", "A Promise<void>"],
+          "answer_index": 1,
+          "explanation": "The fetch handler must return a Response (or a Promise that resolves to one)."
+        }
+      ]
+    },
+    {
+      "id": "section-2",
+      "title": "Adding a /health route",
+      "start": 14.0,
+      "end": 32.0,
+      "transcript_text": "Then we'll add a simple route so the Worker returns JSON from a /health endpoint. Finally we'll deploy it with Wrangler and test the live URL.",
+      "explanation_markdown": "To add routing, inspect the request URL and branch on the pathname. Returning JSON is just a `Response` with a `Content-Type` header set to `application/json`.",
+      "code_snippets": [
+        {
+          "language": "typescript",
+          "code": "export default {\n  async fetch(request: Request): Promise<Response> {\n    const url = new URL(request.url);\n    if (url.pathname === \"/health\") {\n      return Response.json({ ok: true });\n    }\n    return new Response(\"Not found\", { status: 404 });\n  },\n};",
+          "timestamp": 18.0,
+          "caption": "Routing to /health"
+        }
+      ],
+      "quiz": [
+        {
+          "question": "How do you read the request path in a Worker?",
+          "options": [
+            "request.path",
+            "new URL(request.url).pathname",
+            "request.pathname",
+            "request.url.path"
+          ],
+          "answer_index": 1,
+          "explanation": "Parse the URL with `new URL(request.url)` and read `.pathname`."
+        }
+      ]
+    }
+  ],
+  "generated_at": "2026-06-14T00:00:00Z"
+}

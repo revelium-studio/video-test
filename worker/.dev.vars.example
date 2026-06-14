@@ -1,0 +1,4 @@
+# Copy to "worker/.dev.vars" for local `wrangler dev`. Never commit .dev.vars.
+CF_WEBHOOK_SECRET=
+TRIGGER_SECRET_KEY=
+INTERNAL_API_SECRET=

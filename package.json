@@ -1,0 +1,19 @@
+{
+  "name": "neue-academy",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Neue Academy - automated e-learning: upload a video, get an interactive lesson page.",
+  "packageManager": "pnpm@10.33.0",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "web:dev": "pnpm --filter web dev",
+    "web:build": "pnpm --filter web build",
+    "worker:dev": "pnpm --filter worker dev",
+    "trigger:dev": "pnpm --filter trigger dev"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": ["esbuild", "workerd", "sharp"]
+  }
+}
